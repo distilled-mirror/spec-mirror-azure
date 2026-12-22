@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "ContainerServiceClient",
-    "version": "2026-09-01",
+    "version": "2026-10-01",
     "description": "The Container Service Client.",
     "x-typespec-generated": [
       {
@@ -5592,6 +5592,42 @@
         "keyData"
       ]
     },
+    "ControlPlaneScalingSize": {
+      "type": "string",
+      "description": "The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.",
+      "enum": [
+        "H2",
+        "H4",
+        "H8",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "ControlPlaneScalingSize",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "H2",
+            "value": "H2",
+            "description": "H2 is the smallest scaling size with guaranteed capacity and predictable performance beyond standard tier defaults."
+          },
+          {
+            "name": "H4",
+            "value": "H4",
+            "description": "H4 scaling size provides increased guaranteed performance over H2."
+          },
+          {
+            "name": "H8",
+            "value": "H8",
+            "description": "H8 scaling size provides increased guaranteed performance over H4."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disables control plane scaling profile on a cluster where it is enabled."
+          }
+        ]
+      }
+    },
     "CreationData": {
       "type": "object",
       "description": "Data used when creating a target resource from a source resource.",
@@ -7851,6 +7887,19 @@
         }
       }
     },
+    "ManagedClusterControlPlaneScalingProfile": {
+      "type": "object",
+      "description": "Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later.",
+      "properties": {
+        "scalingSize": {
+          "$ref": "#/definitions/ControlPlaneScalingSize",
+          "description": "The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size."
+        }
+      },
+      "required": [
+        "scalingSize"
+      ]
+    },
     "ManagedClusterCostAnalysis": {
       "type": "object",
       "description": "The cost analysis configuration for the cluster",
@@ -8838,6 +8887,10 @@
         "hostedSystemProfile": {
           "$ref": "#/definitions/ManagedClusterHostedSystemProfile",
           "description": "Settings for hosted system addons. For more information, see https://aka.ms/aks/automatic/systemcomponents."
+        },
+        "controlPlaneScalingProfile": {
+          "$ref": "#/definitions/ManagedClusterControlPlaneScalingProfile",
+          "description": "Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later."
         },
         "status": {
           "$ref": "#/definitions/ManagedClusterStatus",
@@ -10066,7 +10119,8 @@
         "Ubuntu2204",
         "Windows2025",
         "Ubuntu2404",
-        "AzureContainerLinux"
+        "AzureContainerLinux",
+        "Ubuntu2604"
       ],
       "x-ms-enum": {
         "name": "OSSKU",
@@ -10121,6 +10175,11 @@
             "name": "AzureContainerLinux",
             "value": "AzureContainerLinux",
             "description": "Use Azure Container Linux as the OS for node images. Azure Container Linux is a container-optimized, security-focused Linux OS built on Azure Linux, with an immutable filesystem. ACL is derived from the Flatcar Container Linux project, building on Flatcar's proven container-first, immutable design, while adding Azure Linux packages, servicing, and deep integration with the Azure and AKS lifecycle. For more information, see https://aka.ms/azurecontainerlinux"
+          },
+          {
+            "name": "Ubuntu2604",
+            "value": "Ubuntu2604",
+            "description": "Use Ubuntu2604 as the OS for node images. For limitations and supported Kubernetes versions, see https://aka.ms/aks/supported-ubuntu-versions"
           }
         ]
       }

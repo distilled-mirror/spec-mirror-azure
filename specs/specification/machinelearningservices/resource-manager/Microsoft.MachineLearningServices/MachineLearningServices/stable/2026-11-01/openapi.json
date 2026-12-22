@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "Azure Machine Learning Services",
-    "version": "2026-09-01",
+    "version": "2026-11-01",
     "description": "These APIs allow end users to operate on Azure Machine Learning Workspace resources.",
     "x-typespec-generated": [
       {
@@ -16340,8 +16340,10 @@
       "properties": {
         "key": {
           "type": "string",
+          "format": "password",
           "description": "Storage account key.",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "allOf": [
@@ -16368,11 +16370,15 @@
       "properties": {
         "userKubeConfig": {
           "type": "string",
-          "description": "Content of kubeconfig file that can be used to connect to the Kubernetes cluster."
+          "format": "password",
+          "description": "Content of kubeconfig file that can be used to connect to the Kubernetes cluster.",
+          "x-ms-secret": true
         },
         "adminKubeConfig": {
           "type": "string",
-          "description": "Content of kubeconfig file that can be used to connect to the Kubernetes cluster."
+          "format": "password",
+          "description": "Content of kubeconfig file that can be used to connect to the Kubernetes cluster.",
+          "x-ms-secret": true
         },
         "imagePullSecretName": {
           "type": "string",
@@ -18465,8 +18471,10 @@
       "properties": {
         "certificate": {
           "type": "string",
+          "format": "password",
           "description": "Service principal certificate.",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "allOf": [
@@ -31310,8 +31318,10 @@
         },
         "keyValue": {
           "type": "string",
+          "format": "password",
           "description": "The value the key is set to.",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "required": [
@@ -31431,11 +31441,49 @@
           "x-nullable": true
         },
         "provisioningState": {
-          "type": "string",
+          "$ref": "#/definitions/RegistryPrivateEndpointConnectionProvisioningState",
           "description": "One of null, \"Succeeded\", \"Provisioning\", \"Failed\". While not approved, it's null.",
-          "x-nullable": true
+          "x-nullable": true,
+          "readOnly": true
         }
       }
+    },
+    "RegistryPrivateEndpointConnectionProvisioningState": {
+      "type": "string",
+      "description": "Provisioning state of a registry private endpoint connection.",
+      "enum": [
+        "Succeeded",
+        "Provisioning",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "RegistryPrivateEndpointConnectionProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The connection was provisioned successfully."
+          },
+          {
+            "name": "Provisioning",
+            "value": "Provisioning",
+            "description": "The connection is being provisioned."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Provisioning failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Provisioning was canceled."
+          }
+        ]
+      },
+      "readOnly": true
     },
     "RegistryPrivateLinkServiceConnectionState": {
       "type": "object",
@@ -32105,9 +32153,10 @@
       "properties": {
         "sasUri": {
           "type": "string",
-          "format": "uri",
+          "format": "password",
           "description": "Full SAS Uri, including the storage, container/blob path and SAS token",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "allOf": [
@@ -32206,8 +32255,10 @@
       "properties": {
         "sasToken": {
           "type": "string",
+          "format": "password",
           "description": "Storage container SAS token.",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "allOf": [
@@ -32938,8 +32989,10 @@
       "properties": {
         "clientSecret": {
           "type": "string",
+          "format": "password",
           "description": "Service principal secret.",
-          "x-nullable": true
+          "x-nullable": true,
+          "x-ms-secret": true
         }
       },
       "allOf": [
