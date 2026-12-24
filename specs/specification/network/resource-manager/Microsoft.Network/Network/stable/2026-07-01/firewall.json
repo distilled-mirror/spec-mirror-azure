@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "WebApplicationFirewallManagement",
-    "version": "2026-05-01",
+    "version": "2026-07-01",
     "description": "APIs to manage Microsoft Azure network resources.",
     "x-typespec-generated": [
       {
@@ -1527,6 +1527,14 @@
         "privateIPAddress": {
           "type": "string",
           "description": "Private IP Address associated with azure firewall."
+        },
+        "publicIPv6s": {
+          "$ref": "#/definitions/HubPublicIPAddresses",
+          "description": "Public IPv6 addresses associated with azure firewall. This field is optional."
+        },
+        "privateIPv6Address": {
+          "type": "string",
+          "description": "Private IPv6 Address associated with azure firewall."
         }
       }
     },

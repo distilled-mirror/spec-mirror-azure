@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "WebApplicationFirewallManagement",
-    "version": "2026-05-01",
+    "version": "2026-07-01",
     "description": "APIs to manage Microsoft Azure network resources.",
     "x-typespec-generated": [
       {
@@ -6345,6 +6345,30 @@
             "name": "AdditionalNic",
             "value": "AdditionalNic",
             "description": "AdditionalNic"
+          }
+        ]
+      }
+    },
+    "NspCreateMode": {
+      "type": "string",
+      "description": "The creation mode of a network security perimeter.",
+      "enum": [
+        "Default",
+        "GeoLinkedPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "NspCreateMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Default",
+            "value": "Default",
+            "description": "Creates a default/primary network security perimeter."
+          },
+          {
+            "name": "GeoLinkedPerimeter",
+            "value": "GeoLinkedPerimeter",
+            "description": "Creates a network security perimeter linked to a primary perimeter in another region."
           }
         ]
       }
